@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IlyaGDPS — Geometry Dash Private Server</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 20%, #34206e 0%, transparent 55%),
+    linear-gradient(145deg, #090b19, #11142c 55%, #090b19);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  color: #a99aff;
+  margin-bottom: 35px;
+}
+
+h1 {
+  font-size: clamp(48px, 12vw, 82px);
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -4px;
+  background: linear-gradient(90deg, #8b75ff, #45d9ff, #b27aff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 25px #795cff66);
+}
+
+.subtitle {
+  color: #b6b9d5;
+  font-size: 16px;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+.card {
+  margin-top: 45px;
+  padding: 30px 22px;
+  border: 1px solid #7770c755;
+  background: #ffffff09;
+  border-radius: 24px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 60px #0005;
+}
+
+.status {
+  color: #75ffb0;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.status::before {
+  content: "● ";
+}
+
+.server-name {
+  font-size: 23px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #a7aac5;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 28px;
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(100deg, #7055ff, #398cff);
+  box-shadow: 0 5px 30px #6555ff55;
+  transition: .2s;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+button:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 5px 40px #6555ff99;
+}
+
+.hint {
+  font-size: 12px;
+  color: #9296b5;
+  margin-top: 15px;
+}
+
+#toast {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .25s;
+  margin-top: 18px;
+  color: #83ffc0;
+  font-size: 14px;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+footer {
+  margin-top: 45px;
+  font-size: 12px;
+  color: #686e91;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="logo">PRIVATE SERVER</div>
+
+  <h1>IlyaGDPS</h1>
+
+  <div class="subtitle">
+    Your Geometry Dash experience.<br>
+    A different dimension of creativity.
+  </div>
+
+  <div class="card">
+    <div class="status">ILYAGDPS SERVER</div>
+
+    <div class="server-name">Welcome to IlyaGDPS!</div>
+
+    <div class="description">
+      Join the server and discover your own
+      Geometry Dash experience.
+    </div>
+
+    <button onclick="copyServer()">
+      ↗ GDPS SWITCHER
+    </button>
+
+    <div class="hint">
+      Click to copy the server address
+    </div>
+
+    <div id="toast">✓ Server address copied!</div>
+  </div>
+
+  <footer>
+    IlyaGDPS © 2026 · Powered by Rigby Host
+  </footer>
+
+</div>
+
+<script>
+const SERVER_URL = "https://gdps.rigbyhost.com/XJOH/db";
+
+async function copyServer() {
+  try {
+    await navigator.clipboard.writeText(SERVER_URL);
+  } catch (e) {
+    const input = document.createElement("textarea");
+    input.value = SERVER_URL;
+    input.style.position = "fixed";
+    input.style.opacity = "0";
+    document.body.appendChild(input);
+    input.select();
+    const success = document.execCommand("copy");
+    input.remove();
+
+    if (!success) {
+      alert("Copy this address:\n" + SERVER_URL);
+      return;
+    }
+  }
+
+  const toast = document.getElementById("toast");
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+</script>
+
+</body>
+</html>
