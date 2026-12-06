@@ -2,216 +2,201 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IlyaGDPS — Geometry Dash Private Server</title>
-<style>
-* {
-  box-sizing: border-box;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% 20%, #34206e 0%, transparent 55%),
-    linear-gradient(145deg, #090b19, #11142c 55%, #090b19);
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-x: hidden;
-  padding: 25px;
-}
+  <meta name="description" content="IlyaGDPS — Geometry Dash tools and GDPS Switcher.">
 
-.container {
-  width: 100%;
-  max-width: 650px;
-  text-align: center;
-}
+  <meta name="google-site-verification" content="1Fyh7DWu56ot5krEK1Gkyk_zJhQo_Dt3Fc6w1Muis44" />
 
-.logo {
-  font-size: 15px;
-  font-weight: bold;
-  letter-spacing: 5px;
-  color: #a99aff;
-  margin-bottom: 35px;
-}
+  <title>IlyaGDPS</title>
 
-h1 {
-  font-size: clamp(48px, 12vw, 82px);
-  margin: 0;
-  font-weight: 900;
-  letter-spacing: -4px;
-  background: linear-gradient(90deg, #8b75ff, #45d9ff, #b27aff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 25px #795cff66);
-}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-.subtitle {
-  color: #b6b9d5;
-  font-size: 16px;
-  margin-top: 15px;
-  line-height: 1.6;
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: white;
+      background:
+        radial-gradient(circle at top left, #30205e, transparent 50%),
+        radial-gradient(circle at bottom right, #102d58, transparent 50%),
+        #090b18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
 
-.card {
-  margin-top: 45px;
-  padding: 30px 22px;
-  border: 1px solid #7770c755;
-  background: #ffffff09;
-  border-radius: 24px;
-  backdrop-filter: blur(15px);
-  box-shadow: 0 15px 60px #0005;
-}
+    .container {
+      width: 100%;
+      max-width: 460px;
+      padding: 35px 25px;
+      text-align: center;
+      border-radius: 24px;
+      background: rgba(25, 28, 55, 0.85);
+      border: 1px solid rgba(145, 110, 255, 0.35);
+      box-shadow: 0 0 40px rgba(100, 65, 255, 0.2);
+      backdrop-filter: blur(15px);
+    }
 
-.status {
-  color: #75ffb0;
-  font-size: 13px;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
+    .logo {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #8b5cff, #42baff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
 
-.status::before {
-  content: "● ";
-}
+    .subtitle {
+      color: #a9afd0;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
 
-.server-name {
-  font-size: 23px;
-  font-weight: bold;
-  margin-bottom: 10px;
-}
+    .section {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px;
+      border-radius: 17px;
+    }
 
-.description {
-  color: #a7aac5;
-  font-size: 14px;
-  line-height: 1.6;
-}
+    h2 {
+      font-size: 21px;
+      margin: 0 0 10px;
+    }
 
-button {
-  margin-top: 28px;
-  width: 100%;
-  padding: 18px;
-  border: none;
-  border-radius: 14px;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-  background: linear-gradient(100deg, #7055ff, #398cff);
-  box-shadow: 0 5px 30px #6555ff55;
-  transition: .2s;
-}
+    .description {
+      color: #aeb4d2;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
 
-button:active {
-  transform: scale(.97);
-}
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(100deg, #7548ff, #278bff);
+      transition: 0.2s;
+    }
 
-button:hover {
-  filter: brightness(1.15);
-  box-shadow: 0 5px 40px #6555ff99;
-}
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 25px rgba(100, 90, 255, 0.4);
+    }
 
-.hint {
-  font-size: 12px;
-  color: #9296b5;
-  margin-top: 15px;
-}
+    button:active {
+      transform: scale(0.98);
+    }
 
-#toast {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: .25s;
-  margin-top: 18px;
-  color: #83ffc0;
-  font-size: 14px;
-}
+    footer {
+      color: #666d91;
+      font-size: 12px;
+      margin-top: 25px;
+    }
 
-#toast.show {
-  opacity: 1;
-  transform: translateY(0);
-}
+    #toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #222744;
+      color: white;
+      padding: 13px 22px;
+      border-radius: 12px;
+      opacity: 0;
+      transition: 0.3s;
+      pointer-events: none;
+      border: 1px solid #6250a8;
+    }
 
-footer {
-  margin-top: 45px;
-  font-size: 12px;
-  color: #686e91;
-}
-</style>
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="container">
+  <main class="container">
 
-  <div class="logo">PRIVATE SERVER</div>
+    <div class="logo">IlyaGDPS</div>
 
-  <h1>IlyaGDPS</h1>
-
-  <div class="subtitle">
-    Your Geometry Dash experience.<br>
-    A different dimension of creativity.
-  </div>
-
-  <div class="card">
-    <div class="status">ILYAGDPS SERVER</div>
-
-    <div class="server-name">Welcome to IlyaGDPS!</div>
-
-    <div class="description">
-      Join the server and discover your own
-      Geometry Dash experience.
+    <div class="subtitle">
+      Geometry Dash • Tools • GDPS
     </div>
 
-    <button onclick="copyServer()">
-      ↗ GDPS SWITCHER
-    </button>
+    <div class="section">
+      <h2>GDPS Switcher</h2>
 
-    <div class="hint">
-      Click to copy the server address
+      <p class="description">
+        Быстрый переход к моему GDPS.
+        Нажми кнопку, чтобы скопировать ссылку.
+      </p>
+
+      <button onclick="copyGDPS()">
+        Copy GDPS Link
+      </button>
     </div>
 
-    <div id="toast">✓ Server address copied!</div>
-  </div>
+    <footer>
+      © 2026 IlyaGDPS
+    </footer>
 
-  <footer>
-    IlyaGDPS © 2026 · Powered by Rigby Host
-  </footer>
+  </main>
 
-</div>
+  <div id="toast">Ссылка скопирована!</div>
 
-<script>
-const SERVER_URL = "https://gdps.rigbyhost.com/XJOH/db";
+  <script>
+    const gdpsLink = "https://gdps.rigbyhost.com/XJOH/db";
 
-async function copyServer() {
-  try {
-    await navigator.clipboard.writeText(SERVER_URL);
-  } catch (e) {
-    const input = document.createElement("textarea");
-    input.value = SERVER_URL;
-    input.style.position = "fixed";
-    input.style.opacity = "0";
-    document.body.appendChild(input);
-    input.select();
-    const success = document.execCommand("copy");
-    input.remove();
+    async function copyGDPS() {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(gdpsLink);
+        } else {
+          const textarea = document.createElement("textarea");
+          textarea.value = gdpsLink;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
 
-    if (!success) {
-      alert("Copy this address:\n" + SERVER_URL);
-      return;
+          const success = document.execCommand("copy");
+          textarea.remove();
+
+          if (!success) throw new Error("Copy failed");
+        }
+
+        showToast("Ссылка скопирована!");
+      } catch (error) {
+        showToast("Не удалось скопировать ссылку");
+      }
     }
-  }
 
-  const toast = document.getElementById("toast");
-  toast.classList.add("show");
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
 
-  setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2500);
-}
-</script>
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+    }
+  </script>
 
 </body>
 </html>
