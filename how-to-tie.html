@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Инструкция по подключению к IlyaGDPS через Geode и GDPS Switcher.">
+  <title>Как подключиться — IlyaGDPS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px;
+      font-family: Arial, Helvetica, sans-serif; color: #fff;
+      background: radial-gradient(circle at top left, #30205e, transparent 50%),
+        radial-gradient(circle at bottom right, #102d58, transparent 50%), #090b18;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .container {
+      width: 100%; max-width: 680px; padding: 30px;
+      border-radius: 24px; background: rgba(25, 28, 55, .88);
+      border: 1px solid rgba(145, 110, 255, .35);
+      box-shadow: 0 0 40px rgba(100, 65, 255, .2);
+    }
+    .logo {
+      text-align: center; font-size: 32px; font-weight: 900; margin-bottom: 8px;
+      background: linear-gradient(90deg, #8b5cff, #42baff);
+      background-clip: text; -webkit-background-clip: text; color: transparent;
+    }
+    .subtitle { text-align: center; color: #a9afd0; margin-bottom: 28px; }
+    h1 { font-size: 25px; margin: 0 0 18px; }
+    h2 { font-size: 18px; margin: 24px 0 10px; }
+    p, li { color: #c1c7e2; line-height: 1.65; font-size: 15px; }
+    ol { padding-left: 22px; }
+    li { padding-left: 5px; margin-bottom: 10px; }
+    a { color: #83baff; }
+    .server {
+      margin: 18px 0; padding: 18px; border-radius: 15px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      overflow-wrap: anywhere;
+    }
+    .server strong { display: block; margin-bottom: 8px; }
+    code {
+      display: block; color: #d7caff; background: rgba(0,0,0,.2);
+      padding: 12px; border-radius: 9px; user-select: all; overflow-wrap: anywhere;
+    }
+    .note { color: #a9afd0; font-size: 13px; }
+    .back {
+      display: block; margin-top: 25px; text-align: center; padding: 14px;
+      border-radius: 12px; text-decoration: none; color: white; font-weight: bold;
+      background: linear-gradient(100deg, #7548ff, #278bff);
+    }
+    @media (max-width: 520px) { .container { padding: 23px 19px; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="logo">IlyaGDPS</div>
+    <div class="subtitle">Инструкция по подключению</div>
+    <h1>Как подключиться к IlyaGDPS?</h1>
+    <p>Подключение выполняется через Geometry Dash, загрузчик модов Geode и мод GDPS Switcher.</p>
+
+    <ol>
+      <li>Установи <a href="https://geode-sdk.org/" target="_blank" rel="noopener noreferrer">Geode</a> для своей версии Geometry Dash.</li>
+      <li>Запусти Geometry Dash через Geode и открой встроенный менеджер модов.</li>
+      <li>Найди мод <strong>GDPS Switcher</strong> и установи его. Если мод не отображается или несовместим с твоей версией игры, проверь его совместимость в менеджере модов.</li>
+      <li>Открой GDPS Switcher и выбери добавление нового сервера (обычно кнопка <strong>New</strong> или <strong>Add GDPS</strong>).</li>
+      <li>Введи данные IlyaGDPS из блока ниже и сохрани сервер.</li>
+      <li>Выбери IlyaGDPS в списке серверов и нажми <strong>Use</strong> / <strong>Connect</strong>, если такая кнопка отображается.</li>
+      <li>После переключения открой игру. Для возврата на обычный сервер выбери соответствующий сервер в GDPS Switcher.</li>
+    </ol>
+
+    <div class="server">
+      <strong>Название сервера</strong>
+      <code>IlyaGDPS</code>
+      <h2>Адрес сервера</h2>
+      <code>https://gdps.rigbyhost.com/XJOH/db</code>
+    </div>
+
+    <p class="note">Важно: это адрес сервера для поля URL в GDPS Switcher, а не страница, на которой нужно играть через браузер. Названия пунктов меню могут немного отличаться в зависимости от версии мода.</p>
+    <a class="back" href="index.html">← Вернуться на главную</a>
+  </main>
+</body>
+</html>
