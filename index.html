@@ -1,168 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="description" content="IlyaGDPS — Geometry Dash tools and GDPS Switcher.">
-
   <meta name="google-site-verification" content="1Fyh7DWu56ot5krEK1Gkyk_zJhQo_Dt3Fc6w1Muis44" />
-
   <title>IlyaGDPS</title>
-
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
+      margin: 0; min-height: 100vh; font-family: Arial, Helvetica, sans-serif;
       color: white;
-      background:
-        radial-gradient(circle at top left, #30205e, transparent 50%),
-        radial-gradient(circle at bottom right, #102d58, transparent 50%),
-        #090b18;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      background: radial-gradient(circle at top left, #30205e, transparent 50%),
+        radial-gradient(circle at bottom right, #102d58, transparent 50%), #090b18;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
     }
-
     .container {
-      width: 100%;
-      max-width: 460px;
-      padding: 35px 25px;
-      text-align: center;
-      border-radius: 24px;
-      background: rgba(25, 28, 55, 0.85);
+      width: 100%; max-width: 460px; padding: 35px 25px; text-align: center;
+      border-radius: 24px; background: rgba(25, 28, 55, 0.85);
       border: 1px solid rgba(145, 110, 255, 0.35);
-      box-shadow: 0 0 40px rgba(100, 65, 255, 0.2);
-      backdrop-filter: blur(15px);
+      box-shadow: 0 0 40px rgba(100, 65, 255, 0.2); backdrop-filter: blur(15px);
     }
-
     .logo {
-      font-size: 38px;
-      font-weight: 900;
-      letter-spacing: 1px;
+      font-size: 38px; font-weight: 900; letter-spacing: 1px;
       background: linear-gradient(90deg, #8b5cff, #42baff);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
+      background-clip: text; -webkit-background-clip: text; color: transparent;
       margin-bottom: 10px;
     }
-
-    .subtitle {
-      color: #a9afd0;
-      font-size: 14px;
-      margin-bottom: 30px;
-    }
-
+    .subtitle { color: #a9afd0; font-size: 14px; margin-bottom: 30px; }
     .section {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 22px;
-      border-radius: 17px;
+      padding: 22px; border-radius: 17px;
     }
-
-    h2 {
-      font-size: 21px;
-      margin: 0 0 10px;
+    h2 { font-size: 21px; margin: 0 0 10px; }
+    .description { color: #aeb4d2; font-size: 14px; line-height: 1.5; margin-bottom: 20px; }
+    .action {
+      display: block; width: 100%; border: none; border-radius: 12px; padding: 15px;
+      color: white; font-size: 15px; font-weight: bold; cursor: pointer;
+      text-decoration: none; background: linear-gradient(100deg, #7548ff, #278bff);
+      transition: 0.2s; margin-top: 12px;
     }
-
-    .description {
-      color: #aeb4d2;
-      font-size: 14px;
-      line-height: 1.5;
-      margin-bottom: 20px;
+    .action:hover { transform: translateY(-2px); box-shadow: 0 5px 25px rgba(100, 90, 255, 0.4); }
+    .action:active { transform: scale(0.98); }
+    .action.secondary {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(145, 160, 255, 0.28);
     }
-
-    button {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 15px;
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      background: linear-gradient(100deg, #7548ff, #278bff);
-      transition: 0.2s;
-    }
-
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 25px rgba(100, 90, 255, 0.4);
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    footer {
-      color: #666d91;
-      font-size: 12px;
-      margin-top: 25px;
-    }
-
+    footer { color: #666d91; font-size: 12px; margin-top: 25px; }
     #toast {
-      position: fixed;
-      bottom: 25px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #222744;
-      color: white;
-      padding: 13px 22px;
-      border-radius: 12px;
-      opacity: 0;
-      transition: 0.3s;
-      pointer-events: none;
-      border: 1px solid #6250a8;
+      position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #222744; color: white; padding: 13px 22px; border-radius: 12px;
+      opacity: 0; transition: 0.3s; pointer-events: none; border: 1px solid #6250a8;
     }
-
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
-
 <body>
-
   <main class="container">
-
     <div class="logo">IlyaGDPS</div>
-
-    <div class="subtitle">
-      Geometry Dash • Tools • GDPS
-    </div>
-
+    <div class="subtitle">Geometry Dash • Tools • GDPS</div>
     <div class="section">
       <h2>GDPS Switcher</h2>
-
       <p class="description">
-        Быстрый переход к моему GDPS.
-        Нажми кнопку, чтобы скопировать ссылку.
+        Быстрый переход к моему GDPS. Нажми кнопку, чтобы скопировать адрес сервера.
       </p>
-
-      <button onclick="copyGDPS()">
-        Copy GDPS Link
-      </button>
+      <button class="action" onclick="copyGDPS()">Copy GDPS Link</button>
+      <a class="action secondary" href="how-to-tie.html">Как подключить?</a>
     </div>
-
-    <footer>
-      © 2026 IlyaGDPS
-    </footer>
-
+    <footer>© 2026 IlyaGDPS</footer>
   </main>
-
   <div id="toast">Ссылка скопирована!</div>
-
   <script>
     const gdpsLink = "https://gdps.rigbyhost.com/XJOH/db";
-
     async function copyGDPS() {
       try {
         if (navigator.clipboard && window.isSecureContext) {
@@ -174,29 +84,21 @@
           textarea.style.opacity = "0";
           document.body.appendChild(textarea);
           textarea.select();
-
           const success = document.execCommand("copy");
           textarea.remove();
-
           if (!success) throw new Error("Copy failed");
         }
-
         showToast("Ссылка скопирована!");
       } catch (error) {
         showToast("Не удалось скопировать ссылку");
       }
     }
-
     function showToast(message) {
       const toast = document.getElementById("toast");
       toast.textContent = message;
       toast.classList.add("show");
-
-      setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2500);
+      setTimeout(() => toast.classList.remove("show"), 2500);
     }
   </script>
-
 </body>
 </html>
